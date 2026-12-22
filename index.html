@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMANTO-AEGIS | BGB Smart Border & BOP Command C2</title>
+<style>
+  body { background:#050b08; color:#e2e8f0; font-family:Consolas,monospace; padding:18px; margin:0; }
+  header { display:flex; justify-content:space-between; border-bottom:1px solid #14532d; padding-bottom:12px; margin-bottom:16px; flex-wrap:wrap; }
+  h1 { color:#22c55e; font-size:1.38rem; margin:0; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; }
+  @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#0a1711; border:1px solid #14532d; border-radius:8px; padding:14px; }
+  canvas { width:100%; height:340px; background:#030805; border:1px solid #14532d; border-radius:6px; display:block; }
+  button { background:#16a34a; color:#fff; border:none; padding:9px 13px; font-weight:bold; border-radius:5px; cursor:pointer; margin:10px 6px 0 0; font-size:0.82rem; }
+  button.red { background:#dc2626; }
+  .box { background:#06100b; border-left:4px solid #22c55e; padding:9px; margin-bottom:9px; font-size:0.84rem; line-height:1.45; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>SIMANTO-AEGIS // BGB SMART BORDER & BOP C2</h1><small style="color:#86efac;">Seismic Fence Sensors, Off-Grid LoRa Mesh, Hill UAV Swarm & Counter-Drone</small></div>
+  <div style="text-align:right;color:#38bdf8;font-size:0.85rem;"><strong>Istiak Abir & Nusrat Jahan Orin</strong><br><small style="color:#94a3b8;">Department of ICE, BAUET</small></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <canvas id="borderCanvas" width="560" height="340"></canvas>
+    <button onclick="simBorder('BREACH')">Simulate Perimeter Breach & QRF</button>
+    <button class="red" onclick="simBorder('DRONE')">Smuggling Drone & LoRa SOS</button>
+  </div>
+  <div class="card">
+    <div class="box" id="m1"><strong>MODULE 1 (SEISMIC PERIMETER):</strong> Border Fence Vibration Array Active</div>
+    <div class="box" id="m4" style="border-color:#38bdf8;"><strong>MODULE 4 (BGB-LORA-NET):</strong> 915 MHz Off-Grid Mesh Standby</div>
+    <div class="box" id="m3" style="border-color:#f59e0b;"><strong>MODULE 3 (CHT-DRONE MESH):</strong> Hill-Border UAV Relay Ready</div>
+    <div class="box" id="m8" style="border-color:#ef4444;"><strong>MODULE 8 (COUNTER-SMUGGLE UAV):</strong> Border RF Scanner Active</div>
+    <div class="box" id="m12" style="border-color:#a855f7;"><strong>MODULE 12 (BOP-COMMAND C4I):</strong> Quick Reaction Force (QRF) Ready</div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('borderCanvas'), ctx = c.getContext('2d');
+function drawBorder(mode){
+  ctx.clearRect(0,0,560,340);
+  // Border Line
+  ctx.strokeStyle='#ef4444'; ctx.lineWidth=2; ctx.setLineDash([8,6]);
+  ctx.beginPath(); ctx.moveTo(40,60); ctx.lineTo(520,110); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#fca5a5'; ctx.fillText('INTERNATIONAL BORDER LINE (FENCE)',180,55);
+
+  // BOP HQ & Patrol
+  ctx.fillStyle='#22c55e'; ctx.fillRect(110,250,18,18); ctx.fillText('BOP-THANCHI HQ',85,282);
+  ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(410,230,7,0,Math.PI*2); ctx.fill(); ctx.fillText('PATROL-04 (LoRa)',365,250);
+
+  if(mode==='BREACH'){
+    ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(260,82,9,0,Math.PI*2); ctx.fill();
+    ctx.fillText('SEISMIC FENCE BREACH!',215,105);
+    ctx.strokeStyle='#a855f7'; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(119,250); ctx.lineTo(260,82); ctx.stroke();
+    ctx.fillStyle='#d8b4fe'; ctx.fillText('QRF INTERCEPT ROUTE',135,180);
+  } else if(mode==='DRONE'){
+    ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(380,95,8,0,Math.PI*2); ctx.fill();
+    ctx.fillText('SMUGGLING UAV (JAMMED)',320,118);
+    ctx.strokeStyle='#38bdf8'; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(410,230); ctx.lineTo(128,259); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#7dd3fc'; ctx.fillText('OFF-GRID LoRa SOS LINK',210,265);
+  }
+}
+function simBorder(mode){
+  drawBorder(mode);
+  if(mode==='BREACH'){
+    document.getElementById('m1').innerHTML = `<strong>MODULE 1 (SEISMIC SENSOR):</strong> <span style="color:#ef4444;">Fence Cut / Footsteps!</span> Freq: 28.5 Hz (96.8% Conf.)`;
+    document.getElementById('m3').innerHTML = `<strong>MODULE 3 (CHT-DRONE MESH):</strong> 3 Thermal UAVs dispatched over Sector-3 ridge`;
+    document.getElementById('m12').innerHTML = `<strong>MODULE 12 (BOP C4I):</strong> Dispatched <strong>BOP-Thanchi QRF</strong> | ETA: <strong>6.7 mins</strong>`;
+  } else {
+    document.getElementById('m8').innerHTML = `<strong>MODULE 8 (COUNTER-UAV):</strong> <span style="color:#ef4444;">Smuggling Drone Downed!</span> 2.4 GHz RF link jammed`;
+    document.getElementById('m4').innerHTML = `<strong>MODULE 4 (BGB-LORA-NET):</strong> Off-grid SOS packet verified at BOP HQ (RSSI: -86.9 dBm)`;
+  }
+}
+drawBorder(null);
+</script>
+</body>
+</html>
